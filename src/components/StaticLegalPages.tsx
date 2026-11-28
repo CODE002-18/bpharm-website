@@ -170,7 +170,7 @@ export const StaticLegalPages: React.FC<StaticLegalPagesProps> = ({ page, onNavi
           <div className="space-y-3 border-t border-[var(--border-hairline)] pt-6">
             <h2 className="flex items-center gap-2 text-lg font-bold text-[var(--text-primary)]">
               <BookOpen className="h-5 w-5 text-[var(--brand-teal)]" />
-              <span>1. How Our 5-in-1 Subject Study Hub Works</span>
+              <span>1. How Our 4-in-1 Subject Study Hub Works</span>
             </h2>
             <p>
               Every B.Pharm subject on BPharmHub is organized into five dedicated tabs so you can switch seamlessly
