@@ -218,7 +218,8 @@ export default function App() {
 
   const getSubjectTabResource = useCallback(
     (subject: Subject, tabType: ResourceType): ResourceItem => {
-      const existing = resources.find((r) => r.subjectSlug === subject.slug && r.type === tabType);
+      // FIX: subjectCode se match karo (slug duplicate ho sakta hai)
+      const existing = resources.find((r) => r.subjectCode === subject.code && r.type === tabType);
       if (existing) return existing;
       const typeLabelUpper =
         tabType === 'important-questions'
@@ -478,7 +479,10 @@ export default function App() {
     if (routeInfo.view === 'semester') {
       document.title = `AKTU B.Pharm Semester ${routeInfo.semNum} Notes, Syllabus & PYQs – BPharmHub`;
     } else if (routeInfo.view === 'subject') {
-      const subj = subjects.find((s) => s.slug === routeInfo.subjectSlug);
+      // FIX: slug ke saath semester bhi match karo
+      const subj = subjects.find(
+        (s) => s.slug === routeInfo.subjectSlug && s.semester === routeInfo.semNum
+      );
       document.title = subj
         ? `${subj.title} (${subj.code}) AKTU ${routeInfo.activeTab.toUpperCase()} – Sem ${routeInfo.semNum} | BPharmHub`
         : 'AKTU Subject Study Hub – BPharmHub';
@@ -1129,7 +1133,8 @@ export default function App() {
               {subjects
                 .filter((s) => s.semester === routeInfo.semNum)
                 .map((subj, idx) => {
-                  const subjResources = resources.filter((r) => r.subjectSlug === subj.slug);
+                  // FIX: subjectCode se match karo (slug duplicate ho sakta hai)
+                  const subjResources = resources.filter((r) => r.subjectCode === subj.code);
                   return (
                     <motion.div
                       key={subj.id}
@@ -1194,12 +1199,14 @@ export default function App() {
 
         {/* ==================== VIEW 3: SUBJECT PAGE (/sem-3/pharmaceutical-organic-chemistry/notes) ==================== */}
         {routeInfo.view === 'subject' && (() => {
+          // FIX: slug + semester dono match karo, aur resources subjectCode se filter karo
           const subject =
+            subjects.find((s) => s.slug === routeInfo.subjectSlug && s.semester === routeInfo.semNum) ||
             subjects.find((s) => s.slug === routeInfo.subjectSlug) ||
             subjects.find((s) => s.semester === routeInfo.semNum) ||
             subjects[0];
 
-          const allSubjectResources = resources.filter((r) => r.subjectSlug === subject.slug);
+          const allSubjectResources = resources.filter((r) => r.subjectCode === subject.code);
           const tabResources = allSubjectResources.filter((r) => r.type === routeInfo.activeTab);
 
           const displayResources: ResourceItem[] =
