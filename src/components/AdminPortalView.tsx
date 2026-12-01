@@ -64,7 +64,8 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   // Resource Form State
   const [editingResourceId, setEditingResourceId] = useState<string | null>(null);
   const [resTitle, setResTitle] = useState('');
-  const [resSubjectSlug, setResSubjectSlug] = useState(subjects[0]?.slug || 'pharmaceutical-organic-chemistry');
+  // FIX: subject ko unique CODE se pehchano (slug se nahi)
+  const [resSubjectCode, setResSubjectCode] = useState<string>(subjects[0]?.code || '');
   const [resType, setResType] = useState<ResourceType>('notes');
   const [resUnit, setResUnit] = useState<number>(1);
   const [resUniversity, setResUniversity] = useState<ResourceItem['university']>('AKTU');
@@ -209,7 +210,8 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   const handleEditResourceClick = (item: ResourceItem) => {
     setEditingResourceId(item.id);
     setResTitle(item.title);
-    setResSubjectSlug(item.subjectSlug);
+    // FIX: code se subject set karo
+    setResSubjectCode(item.subjectCode);
     setResType(item.type);
     setResUnit(item.unitNumber);
     setResUniversity(item.university);
@@ -228,7 +230,9 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     e.preventDefault();
     setIsUploadingPdf(true);
     try {
-      const targetSubject = subjects.find((s) => s.slug === resSubjectSlug) || subjects[0];
+      // FIX: unique subject code se subject dhundo
+      const selectedCode = resSubjectCode || subjects[0]?.code || '';
+      const targetSubject = subjects.find((s) => s.code === selectedCode) || subjects[0];
       if (!targetSubject) {
         showError('Please select a valid subject.');
         return;
@@ -316,7 +320,8 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   const handleSubjectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const cleanSlug = subTitle
+      // FIX: slug me code bhi add kiya taaki same title wale subjects ka slug duplicate na ho
+      const cleanSlug = `${subCode}-${subTitle}`
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '')
@@ -564,12 +569,12 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
               <div>
                 <label className="block text-xs font-medium text-[var(--text-secondary)]">Subject *</label>
                 <select
-                  value={resSubjectSlug}
-                  onChange={(e) => setResSubjectSlug(e.target.value)}
+                  value={resSubjectCode || subjects[0]?.code || ''}
+                  onChange={(e) => setResSubjectCode(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)]"
                 >
                   {subjects.map((s) => (
-                    <option key={s.id} value={s.slug}>
+                    <option key={s.id} value={s.code}>
                       Sem {s.semester} · {s.code} - {s.title}
                     </option>
                   ))}
@@ -606,7 +611,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                 <label className="block text-xs font-medium text-[var(--text-secondary)]">University</label>
                 <select
                   value={resUniversity}
-                  onChange={(e) => setResUniversity(e.target.value)}
+                  onChange={(e) => setResUniversity(e.target.value as ResourceItem['university'])}
                   className="mt-1 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs text-[var(--text-primary)]"
                 >
                   <option value="AKTU">AKTU (Dr. A.P.J. Abdul Kalam Tech Univ)</option>
@@ -705,7 +710,6 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                 className="mt-1 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 font-mono text-xs text-[var(--text-primary)]"
               />
             </div>
-
 
             <button
               type="submit"
@@ -842,7 +846,6 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                 className="mt-1 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-xs text-[var(--text-primary)]"
               />
             </div>
-
 
             <button
               type="submit"
