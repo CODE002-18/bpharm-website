@@ -593,7 +593,7 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3 overflow-x-auto text-[var(--text-secondary)]">
             <span className="font-mono text-[11px] font-semibold text-[var(--brand-teal)] whitespace-nowrap">
-              AKTU B.PHARM HUB (SEM 1–8 · PCI SYLLABUS)
+              AKTU B.PHARM RESOURCES (SEM 1–8)
             </span>
           </div>
 
