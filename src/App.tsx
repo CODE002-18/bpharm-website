@@ -268,26 +268,16 @@ export default function App() {
   // Instant Search Results for Hero Dropdown
   const instantSearchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return { matchingSubjects: [], matchingResources: [] };
-    const matchingSubjects = subjects
-      .filter(
-        (s) =>
-          s.title.toLowerCase().includes(q) ||
-          s.code.toLowerCase().includes(q) ||
-          s.category.toLowerCase().includes(q)
-      )
-      .slice(0, 4);
-    const matchingResources = resources
-      .filter(
-        (r) =>
-          r.title.toLowerCase().includes(q) ||
-          r.subjectTitle.toLowerCase().includes(q) ||
-          r.subjectCode.toLowerCase().includes(q) ||
-          r.summary.toLowerCase().includes(q)
-      )
-      .slice(0, 5);
-    return { matchingSubjects, matchingResources };
-  }, [searchQuery, subjects, resources]);
+    if (!q) return { matchingSubjects: [] as Subject[] };
+    // Saare matching subjects dikhao (koi limit nahi)
+    const matchingSubjects = subjects.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.code.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q)
+    );
+    return { matchingSubjects };
+  }, [searchQuery, subjects]);
 
   // 6. Admin CRUD Handlers
   const handleSeedDatabase = async () => {
@@ -719,10 +709,9 @@ export default function App() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                                 transition={{ duration: 0.15 }}
-                                className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-xl"
+                                className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-xl"
                               >
-                                {instantSearchResults.matchingSubjects.length === 0 &&
-                                instantSearchResults.matchingResources.length === 0 ? (
+                                {instantSearchResults.matchingSubjects.length === 0 ? (
                                   <div className="py-4 text-center text-xs text-[var(--text-secondary)]">
                                     No direct match for "{searchQuery}". Try searching "Organic", "BP404T", or
                                     "Pharmacology".
@@ -756,33 +745,6 @@ export default function App() {
                                       </div>
                                     )}
 
-                                    {instantSearchResults.matchingResources.length > 0 && (
-                                      <div>
-                                        <div className="text-[11px] font-mono font-semibold text-[var(--text-muted)]">
-                                          STUDY NOTES & PYQS
-                                        </div>
-                                        <div className="mt-1.5 divide-y divide-[var(--border-hairline)]">
-                                          {instantSearchResults.matchingResources.map((r) => (
-                                            <button
-                                              key={r.id}
-                                              type="button"
-                                              onClick={() => {
-                                                setSearchQuery('');
-                                                handleOpenPreview(r);
-                                              }}
-                                              className="flex w-full items-center justify-between py-2 text-left text-xs hover:bg-[var(--bg-subtle)] px-2 rounded-lg"
-                                            >
-                                              <span className="truncate pr-3 font-medium text-[var(--text-primary)]">
-                                                {r.title}
-                                              </span>
-                                              <span className="shrink-0 font-mono text-[var(--brand-teal)]">
-                                                Preview PDF
-                                              </span>
-                                            </button>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    )}
                                   </div>
                                 )}
                               </motion.div>
