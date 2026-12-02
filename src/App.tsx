@@ -93,6 +93,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  // Semester pill click: route change + smooth scroll down to the subjects grid
+  const navigateToSemester = useCallback((sem: number) => {
+    const to = `/sem-${sem}`;
+    window.history.pushState({}, '', to);
+    setCurrentPath(to);
+    // Page transition (AnimatePresence mode="wait") khatam hone ke baad subjects tak scroll karo
+    setTimeout(() => {
+      document
+        .getElementById('semester-subjects')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  }, []);
+
   useEffect(() => {
     const handlePopState = () => setCurrentPath(window.location.pathname || '/');
     window.addEventListener('popstate', handlePopState);
@@ -767,7 +780,7 @@ export default function App() {
                                 whileHover={{ y: -2 }}
                                 whileTap={{ scale: 0.97 }}
                                 type="button"
-                                onClick={() => navigate(`/sem-${sem}`)}
+                                onClick={() => navigateToSemester(sem)}
                                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-2xs transition-colors hover:border-[var(--brand-teal)] hover:bg-[var(--brand-mint-soft)] whitespace-nowrap shrink-0"
                               >
                                 <span className="font-mono text-[var(--brand-teal)]">0{sem}</span>
@@ -1077,7 +1090,7 @@ export default function App() {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => navigate(`/sem-${s}`)}
+                    onClick={() => navigateToSemester(s)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                       routeInfo.semNum === s
                         ? 'bg-[var(--brand-teal)] text-white'
@@ -1090,8 +1103,8 @@ export default function App() {
               </div>
             </div>
 
-            {/*Subjects Grid for Active Semester */}
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {/* Subjects Grid for Active Semester */}
+            <div id="semester-subjects" className="mt-8 scroll-mt-24 grid gap-6 md:grid-cols-2">
               {subjects
                 .filter((s) => s.semester === routeInfo.semNum)
                 .map((subj, idx) => {
