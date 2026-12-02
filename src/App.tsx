@@ -1104,7 +1104,7 @@ export default function App() {
             </div>
 
             {/* Subjects Grid for Active Semester */}
-            <div id="semester-subjects" className="mt-8 scroll-mt-24 grid gap-6 md:grid-cols-2">
+            <div id="semester-subjects" className="mt-8 scroll-mt-28 grid gap-6 md:grid-cols-2">
               {subjects
                 .filter((s) => s.semester === routeInfo.semNum)
                 .map((subj, idx) => {
@@ -1305,7 +1305,7 @@ export default function App() {
               </div>
 
               {/* Resource Cards for Selected Tab */}
-              <div id="subject-resources" className="mt-8 scroll-mt-24 space-y-4">
+              <div id="subject-resources" className="mt-8 scroll-mt-28 space-y-4">
                 {displayResources.map((item, idx) => (
                     <motion.div
                       key={item.id}
