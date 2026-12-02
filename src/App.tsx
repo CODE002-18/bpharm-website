@@ -1271,7 +1271,12 @@ export default function App() {
                         type="button"
                         onClick={() => {
                           navigate(`/sem-${subject.semester}/${subject.slug}/${tab.id}`);
-                          handleOpenPreview(getSubjectTabResource(subject, tab.id));
+                          // Popup nahi kholna: page ko neeche inline PDF preview tak scroll karo
+                          setTimeout(() => {
+                            document
+                              .getElementById('subject-resources')
+                              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }, 400);
                         }}
                         className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                           isActive
@@ -1287,7 +1292,7 @@ export default function App() {
               </div>
 
               {/* Resource Cards for Selected Tab */}
-              <div className="mt-8 space-y-4">
+              <div id="subject-resources" className="mt-8 scroll-mt-24 space-y-4">
                 {displayResources.map((item, idx) => (
                     <motion.div
                       key={item.id}
