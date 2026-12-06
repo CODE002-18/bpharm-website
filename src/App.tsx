@@ -963,7 +963,7 @@ export default function App() {
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                     Comprehensive AKTU previous year question papers (PYQs) organized by semester and subject,
-                    covering Section A (2 marks), Section B (10 marks), and Section C (7 marks) for 75-mark 
+                    covering Section A (2 marks), Section B (10 marks), and Section C (7 marks) for 
                     theory examinations.
                   </p>
                 </div>
