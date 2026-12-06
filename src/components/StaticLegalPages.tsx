@@ -146,7 +146,7 @@ export const StaticLegalPages: React.FC<StaticLegalPagesProps> = ({ page, onNavi
               <div className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">Complete AKTU &amp; PCI Coverage</div>
               <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
                 Mapped unit-by-unit (Unit 1 to Unit 5) to official PCI &amp; AKTU subject codes from <code>BP101T</code>{' '}
-                (HAP-I) to <code>BP804ET</code>.
+                to <code>BP806T AEC</code>.
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4">
