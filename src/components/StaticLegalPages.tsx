@@ -150,11 +150,11 @@ export const StaticLegalPages: React.FC<StaticLegalPagesProps> = ({ page, onNavi
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4">
-              <div className="font-mono text-xl font-bold text-[var(--brand-teal)]">75-Mark Pattern</div>
+              <div className="font-mono text-xl font-bold text-[var(--brand-teal)]">Subject-Wise Exam Pattern</div>
               <div className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">Section A, B &amp; C</div>
               <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
-                Tailored strictly to AKTU’s external theory exam format: Section A (10×2=20), Section B (2×10=20), and
-                Section C (5×7=35).
+                Accurate subject-wise marks distribution based on the latest AKTU examination scheme, covering applicable
+                theory sections and marks for each subject.
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4">
@@ -190,7 +190,8 @@ export const StaticLegalPages: React.FC<StaticLegalPagesProps> = ({ page, onNavi
               </li>
               <li>
                 <strong className="text-[var(--text-primary)]">Previous Year Question Papers:</strong>{' '}
-                Last 5 years of AKTU end-semester question papers to help you score 60+ out of 75 in external theory.
+                Access the last 5 years of AKTU end-semester question papers, organized subject-wise to help 
+                students understand exam trends, identify frequently asked questions, and prepare effectively for university examinations.
               </li>
               <li>
                 <strong className="text-[var(--text-primary)]">Guess Papers (Sessional &amp; End-Sem):</strong>{' '}
