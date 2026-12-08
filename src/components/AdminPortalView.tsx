@@ -12,6 +12,7 @@ import {
   LogIn,
   CheckCircle2,
   AlertCircle,
+  Link2,
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import { Subject, ResourceItem, BlogPost, ResourceType } from '../types';
@@ -94,6 +95,9 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   const [blogReadTime, setBlogReadTime] = useState('5 min read');
   const [blogExcerpt, setBlogExcerpt] = useState('');
   const [blogContent, setBlogContent] = useState('');
+  // NEW: link option
+  const [blogLinkUrl, setBlogLinkUrl] = useState('');
+  const [blogLinkLabel, setBlogLinkLabel] = useState('');
 
   const showSuccess = (msg: string) => {
     setStatusMessage(msg);
@@ -356,6 +360,21 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         .replace(/^-|-$/g, '')
         .slice(0, 140);
 
+      // NEW: link validation (sirf http/https allowed)
+      let cleanLinkUrl = blogLinkUrl.trim();
+      if (cleanLinkUrl) {
+        if (!/^https?:\/\//i.test(cleanLinkUrl)) {
+          cleanLinkUrl = `https://${cleanLinkUrl}`;
+        }
+        try {
+          new URL(cleanLinkUrl);
+        } catch {
+          showError('Please enter a valid link (e.g. https://example.com/page).');
+          return;
+        }
+      }
+      const cleanLinkLabel = blogLinkLabel.trim().slice(0, 60) || 'Open Official Link';
+
       await onCreateBlog({
         title: blogTitle.trim().slice(0, 180),
         slug: cleanSlug,
@@ -365,6 +384,10 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         excerpt: blogExcerpt.trim().slice(0, 500),
         content: blogContent.trim().slice(0, 8000),
         imageUrl: BLOG_GPAT_IMAGE,
+        // NEW: link fields (sirf tab jab link diya ho; Firestore undefined allow nahi karta)
+        ...(cleanLinkUrl
+          ? { linkUrl: cleanLinkUrl.slice(0, 500), linkLabel: cleanLinkLabel }
+          : {}),
         authorName: user.displayName || 'BPharmHub Editorial Team',
         authorUid: user.uid,
         createdAt: new Date().toISOString(),
@@ -372,6 +395,8 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
       setBlogTitle('');
       setBlogExcerpt('');
       setBlogContent('');
+      setBlogLinkUrl('');
+      setBlogLinkLabel('');
       showSuccess('Blog update published.');
     } catch (err) {
       showError(err instanceof Error ? err.message : 'Failed to publish blog post');
@@ -955,6 +980,40 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
               />
             </div>
 
+            {/* NEW: Link section */}
+            <div className="rounded-xl border border-dashed border-[var(--brand-teal)]/50 bg-[var(--bg-subtle)] p-4 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--brand-teal)]">
+                <Link2 className="h-3.5 w-3.5" />
+                Add Link (Optional)
+              </div>
+              <p className="text-[11px] text-[var(--text-secondary)]">
+                Official notice, registration page, ya kisi bhi website ka link add karo. Article ke saath button ban jayega.
+              </p>
+              <div>
+                <label className="block text-[11px] font-medium text-[var(--text-secondary)]">Link URL</label>
+                <input
+                  type="url"
+                  value={blogLinkUrl}
+                  onChange={(e) => setBlogLinkUrl(e.target.value)}
+                  placeholder="https://nbe.edu.in/gpat-2027"
+                  className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  Button Text
+                </label>
+                <input
+                  type="text"
+                  maxLength={60}
+                  value={blogLinkLabel}
+                  onChange={(e) => setBlogLinkLabel(e.target.value)}
+                  placeholder="e.g. Open Official Notice"
+                  className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--text-primary)]"
+                />
+              </div>
+            </div>
+
             <button
               type="submit"
               disabled={!isAdmin}
@@ -976,6 +1035,17 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                     <span> · {b.publishedDate} · {b.readTime}</span>
                   </div>
                   <div className="mt-1 truncate text-sm font-semibold text-[var(--text-primary)]">{b.title}</div>
+                  {b.linkUrl && (
+                    <a
+                      href={b.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex max-w-full items-center gap-1 text-[11px] font-medium text-[var(--brand-teal)] hover:underline"
+                    >
+                      <Link2 className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{b.linkLabel || b.linkUrl}</span>
+                    </a>
+                  )}
                 </div>
                 {isAdmin && (
                   <button
