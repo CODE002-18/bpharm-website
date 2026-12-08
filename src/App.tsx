@@ -30,6 +30,7 @@ import {
   Eye,
   LogOut,
   UserCheck,
+  ExternalLink,
 } from 'lucide-react';
 import {
   auth,
@@ -1478,6 +1479,21 @@ export default function App() {
                   <div className="mt-6 space-y-4 whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)] border-t border-[var(--border-hairline)] pt-6">
                     {post.content}
                   </div>
+
+                  {/* NEW: Admin ne jo link add kiya hai uska button */}
+                  {post.linkUrl && (
+                    <div className="mt-8">
+                      <a
+                        href={post.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-teal)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-teal-hover)]"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        {post.linkLabel || 'Open Official Link'}
+                      </a>
+                    </div>
+                  )}
                 </div>
               </article>
             </div>
